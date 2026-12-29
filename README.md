@@ -6,6 +6,73 @@
   <strong>Point more. Token less.</strong>
 </p>
 
+turo makes the text that you send to an AI model shorter, so that each request costs fewer tokens. It keeps the words that carry the meaning, and removes the rest: articles, prepositions, filler and repeated words. Code, paths and identifiers stay as they are.
+
+```text
+Please, I think you should really just utilize this approach to demonstrate the functionality of the component.
+```
+
+becomes
+
+```text
+Come show component
+```
+
+That is 19 tokens down to 3. A person would not want to read the short text, but a model still understands it. Use turo for text that only a model reads: system prompts, `CLAUDE.md`, skills, docs and logs.
+
+**New here?** Install turo, then run `turo run claude` (or your own coding agent). Each request of the agent then goes through turo, with no other setup.
+
+## Install
+
+| Method | Command |
+|--------|---------|
+| **Homebrew** | `brew install kdeps/tap/turo` |
+| **Go** | `go install github.com/kdeps/turo@latest` |
+| **Shell** | `curl -fsSL https://raw.githubusercontent.com/kdeps/turo/main/install.sh \| sh` |
+| **Manual** | Download from [releases](https://github.com/kdeps/turo/releases) |
+
+## Quick start
+
+```bash
+brew install kdeps/tap/turo   # or any method above
+turo run claude               # launch your agent with every request reduced —
+                              # base URL wired for you, 60-90% fewer input tokens
+turo doctor                   # verify the install + agent wiring
+turo gain                     # tokens saved so far
+```
+
+`turo run <agent>` is the everyday driver: it starts an in-process proxy, points
+the agent's base-URL env var at it, and reduces every request — no config, no API
+keys touched. Run `turo run` to list supported agents ([details below](#proxy--reduce-every-request-for-any-agent)).
+
+**Flag order** for `run`: turo flags go *before* `run`, agent flags go *after*
+the agent name — everything after the agent is forwarded as-is:
+
+```bash
+turo [turo-flags] run <agent> [agent-args...]
+
+turo -level ultra -proxy-verbose run claude --dangerously-skip-permissions
+turo -proxy-safe-mode=false run claude --model sonnet -p "review this PR"
+turo -arrows=false run codex --full-auto
+```
+
+The flags below are for tuning or one-off pipe use.
+
+## Find it on this page
+
+| You want to | Read |
+|---|---|
+| See a longer example, with numbers | [A longer example](#a-longer-example) |
+| Reduce a file or a pipe by hand | [Usage](#usage) |
+| Know how much you saved, or could save | [`turo gain`](#savings--turo-gain) and [`turo discover`](#missed-savings--turo-discover) |
+| Check that the setup works | [`turo doctor`](#health-check--turo-doctor) |
+| Choose how much turo removes | [Intensity levels](#intensity-levels) |
+| Run a coding agent through turo | [Proxy](#proxy--reduce-every-request-for-any-agent) |
+| Add turo to an agent as a skill or command | [Integration](#integration) |
+| Know what turo never changes | [What it does NOT touch](#what-it-does-not-touch) |
+
+## A longer example
+
 A real instruction block — **150 tokens** (cl100k):
 
 ```
@@ -68,42 +135,6 @@ turn — the savings compound. If a reduction is not smaller than the input, tur
 passes the original through unchanged.
 
 Install turo once and any coding agent that can shell out to a binary — Claude Code, Codex, Gemini, Cursor, Windsurf, Cline, Copilot, and 20+ more — pipes its context through the same reducer. Code, paths, and identifiers pass through untouched.
-
-## Install
-
-| Method | Command |
-|--------|---------|
-| **Homebrew** | `brew install kdeps/tap/turo` |
-| **Go** | `go install github.com/kdeps/turo@latest` |
-| **Shell** | `curl -fsSL https://raw.githubusercontent.com/kdeps/turo/main/install.sh \| sh` |
-| **Manual** | Download from [releases](https://github.com/kdeps/turo/releases) |
-
-## Quick start
-
-```bash
-brew install kdeps/tap/turo   # or any method above
-turo run claude               # launch your agent with every request reduced —
-                              # base URL wired for you, 60-90% fewer input tokens
-turo doctor                   # verify the install + agent wiring
-turo gain                     # tokens saved so far
-```
-
-`turo run <agent>` is the everyday driver: it starts an in-process proxy, points
-the agent's base-URL env var at it, and reduces every request — no config, no API
-keys touched. Run `turo run` to list supported agents ([details below](#proxy--reduce-every-request-for-any-agent)).
-
-**Flag order** for `run`: turo flags go *before* `run`, agent flags go *after*
-the agent name — everything after the agent is forwarded as-is:
-
-```bash
-turo [turo-flags] run <agent> [agent-args...]
-
-turo -level ultra -proxy-verbose run claude --dangerously-skip-permissions
-turo -proxy-safe-mode=false run claude --model sonnet -p "review this PR"
-turo -arrows=false run codex --full-auto
-```
-
-The flags below are for tuning or one-off pipe use.
 
 ## Usage
 
