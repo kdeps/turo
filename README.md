@@ -20,6 +20,8 @@ Come show component
 
 That is 19 tokens down to 3. A person would not want to read the short text, but a model still understands it. Use turo for text that only a model reads: system prompts, `CLAUDE.md`, skills, docs and logs.
 
+turo is a separate tool from the makers of [kdeps](https://github.com/kdeps/kdeps). It works with any coding agent or model, and you do not need kdeps to use it. kdeps does not include turo.
+
 **New here?** Install turo, then run `turo run claude` (or your own coding agent). Each request of the agent then goes through turo, with no other setup.
 
 ## Install
@@ -227,7 +229,7 @@ so an arrow never points the wrong way. Disable with `-arrows=false` /
 
 ```text
 A cache miss leads to a slow query which produces a timeout
-  =>  Cache miss -> slow query -> timeout
+  =>  Cache miss -> query -> timeout
 
 Timeout causes Retry and therefore Backoff
   =>  Timeout -> Retry -> Backoff
@@ -609,9 +611,6 @@ the estimated `before -> after` token count per request plus each message's text
 before and after (truncated for the terminal). The flag also applies to
 `turo run <agent>`.
 
-kdeps does not need this: in agent mode it already pipes the preamble, input,
-tool results, and history through turo before every call.
-
 ## Integration
 
 > ⚠️ **Name collision**: `turo` is also a car-sharing service and an unrelated
@@ -647,7 +646,7 @@ cat CLAUDE.md | turo               # compact system prompt
 cat error.log | turo               # reduce log output
 ```
 
-Set `TURO_LEVEL=ultra` for maximum compression. `KDEPS_TURO=off` or `TURO_DISABLED=1` to disable.
+Set `TURO_LEVEL` to choose the default level (`ultra` is the default).
 
 ## What it does NOT touch
 
