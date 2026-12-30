@@ -175,7 +175,7 @@ func installAgents(all bool) int {
 		n++
 	}
 	if n == 0 && !all {
-		fmt.Println("no supported agents detected; pass -install-agents=all to register every one")
+		fmt.Println("no supported agents detected; run turo -install-agents -all to register every one")
 	}
 	return n
 }

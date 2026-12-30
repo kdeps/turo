@@ -85,4 +85,3 @@ quick brown fox jumps lazy dog
 - Compresses prompt input only — does not modify agent behavior
 - Never emits output larger than the input (passes the original through)
 - Falls through silently if the turo binary is not on PATH
-- `KDEPS_TURO=off` or `TURO_DISABLED=1` disables

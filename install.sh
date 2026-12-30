@@ -71,18 +71,18 @@ execute() {
     bash|sh)
       export_command="export PATH=\"\$PATH:${BINDIR}\""
       eval "$export_command"
-      if ! grep -q "export PATH=\"\$PATH:${BINDIR}\"" "$HOME/.${current_shell}rc"; then
+      if ! grep -q "export PATH=\"\$PATH:${BINDIR}\"" "$HOME/.${current_shell}rc" 2>/dev/null; then
         echo "$export_command" >> "$HOME/.${current_shell}rc"
       fi
-      echo "${YELLOW}To use the installed binaries, please restart the shell${RESET}"
+      echo "${YELLOW}Installed in ${BINDIR}. To use turo, open a new terminal${RESET}"
       ;;
     zsh)
       export_command="export PATH=\"\$PATH:${BINDIR}\""
       eval "$export_command"
-      if ! grep -q "export PATH=\"\$PATH:${BINDIR}\"" "$HOME/.zshrc"; then
+      if ! grep -q "export PATH=\"\$PATH:${BINDIR}\"" "$HOME/.zshrc" 2>/dev/null; then
         echo "$export_command" >> "$HOME/.zshrc"
       fi
-      echo "${YELLOW}To use the installed binaries, please restart the shell${RESET}"
+      echo "${YELLOW}Installed in ${BINDIR}. To use turo, open a new terminal${RESET}"
       ;;
     fish)
       export_command="set -gx PATH \$PATH ${BINDIR}"
@@ -91,7 +91,7 @@ execute() {
       if ! grep -q "set -gx PATH \$PATH ${BINDIR}" "$HOME/.config/fish/config.fish" 2>/dev/null; then
         echo "$export_command" >> "$HOME/.config/fish/config.fish"
       fi
-      echo "${YELLOW}To use the installed binaries, please restart the shell${RESET}"
+      echo "${YELLOW}Installed in ${BINDIR}. To use turo, open a new terminal${RESET}"
       ;;
     *)
       export_command="export PATH=\"\$PATH:${BINDIR}\""
